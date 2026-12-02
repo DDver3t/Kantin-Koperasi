@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KopSis — Koperasi Sekolah Digital</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #162c49;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .badge {
+      background-color: #f59e0b;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-banner h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: var(--surface);
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+    }
+
+    .product-visual {
+      height: 110px;
+      background-color: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .product-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      flex: 1;
+    }
+
+    .btn-outline:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-danger {
+      background-color: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-bg);
+    }
+
+    /* Detail View */
+    .back-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .detail-visual {
+      background-color: #f1f5f9;
+      border-radius: var(--radius);
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .detail-info h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 6px 0 10px 0;
+    }
+
+    .detail-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .detail-desc {
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .qty-control button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background-color: #f1f5f9;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-control span {
+      width: 44px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Checkout / Cart View */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .panel h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .cart-item-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .mini-qty button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: #f1f5f9;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .mini-qty span {
+      width: 28px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-error {
+      background-color: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    .alert-success {
+      background-color: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      nav {
+        justify-content: space-between;
+      }
+      .nav-btn {
+        flex: 1;
+        justify-content: center;
+      }
+      .detail-card,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="showView('catalog')">
+        <div class="brand-icon">🏫</div>
+        <div class="brand-text">
+          <h1>KopSis Digital</h1>
+          <span>Koperasi Sekolah — SMK Negeri Langowan</span>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <button id="nav-catalog" class="nav-btn active" onclick="showView('catalog')">Katalog</button>
+        <button id="nav-checkout" class="nav-btn" onclick="showView('checkout')">
+          Keranjang <span id="cart-badge" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAMPILAN 1: KATALOG PRODUK -->
+    <section id="view-catalog" class="view-section active" aria-label="Katalog Produk">
+      <div class="hero-banner">
+        <h2>Katalog Layanan Koperasi Sekolah</h2>
+        <p>Pesan alat tulis, buku, atribut sekolah, dan makanan ringan secara cepat tanpa antre saat jam istirahat. (Data produk &amp; harga bersifat simulasi)</p>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari produk (misal: Buku, Pulpen, Dasi)..." oninput="renderCatalog()" aria-label="Cari produk" />
+        </div>
+        <div class="filter-group" id="category-filters" role="group" aria-label="Filter Kategori">
+          <button class="filter-btn active" onclick="setCategory('Semua', this)">Semua</button>
+          <button class="filter-btn" onclick="setCategory('Alat Tulis', this)">Alat Tulis</button>
+          <button class="filter-btn" onclick="setCategory('Buku', this)">Buku</button>
+          <button class="filter-btn" onclick="setCategory('Atribut', this)">Atribut</button>
+          <button class="filter-btn" onclick="setCategory('Makanan Ringan', this)">Makanan Ringan</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- TAMPILAN 2: DETAIL PRODUK -->
+    <section id="view-detail" class="view-section" aria-label="Detail Produk">
+      <button class="back-link" onclick="showView('catalog')">&larr; Kembali ke Katalog</button>
+      <div id="detail-container" class="detail-card"></div>
+    </section>
+
+    <!-- TAMPILAN 3: KERANJANG & FORMULIR PEMESANAN -->
+    <section id="view-checkout" class="view-section" aria-label="Keranjang dan Pemesanan">
+      <button class="back-link" onclick="showView('catalog')">&larr; Lanjut Belanja</button>
+      <div class="checkout-grid">
+        <div class="panel">
+          <h3>Ringkasan Keranjang Belanja</h3>
+          <div id="cart-items-container"></div>
+          <div id="cart-summary-footer" style="display: none;">
+            <div class="cart-total">
+              <span>Total Pembayaran</span>
+              <span id="cart-total-price">Rp 0</span>
+            </div>
+            <button class="btn btn-danger" style="margin-top: 12px; width: 100%;" onclick="clearCart()">Kosongkan Keranjang</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Formulir Pemesanan Simulasi</h3>
+          <div id="form-error" class="alert alert-error" role="alert"></div>
+          <div id="form-success" class="alert alert-success" role="status"></div>
+
+          <form id="order-form" onsubmit="handleOrderSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="buyer-name">Nama Pemesan (Simulasi) *</label>
+              <input type="text" id="buyer-name" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div class="form-group">
+              <label for="buyer-class">Kelas / Unit *</label>
+              <input type="text" id="buyer-class" placeholder="Contoh: XI IPA 2 / Ruang Guru" required />
+            </div>
+            <div class="form-group">
+              <label for="pickup-method">Metode Pengambilan *</label>
+              <select id="pickup-method" required>
+                <option value="">-- Pilih Metode --</option>
+                <option value="Ambil di Koperasi (Istirahat 1)">Ambil di Koperasi (Istirahat 1)</option>
+                <option value="Ambil di Koperasi (Istirahat 2)">Ambil di Koperasi (Istirahat 2)</option>
+                <option value="Antar ke Kelas / Ruang Guru">Antar ke Kelas / Ruang Guru</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="order-note">Catatan Tambahan (Opsional)</label>
+              <textarea id="order-note" rows="2" placeholder="Misal: Pilihan warna pulpen hitam"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">Kirim Pesanan Sekarang</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    &copy; 2026 KopSis Digital — SMK Negeri Langowan | Tugas Mandiri E-Business System oleh Gilbert Sumampouw (23208050)
+  </footer>
+
+  <script>
+    // Data Produk Simulasi Koperasi Sekolah
+    const products = [
+      {
+        id: 1,
+        name: "Buku Tulis 58 Lembar",
+        category: "Buku",
+        price: 4500,
+        stock: 45,
+        icon: "📓",
+        desc: "Buku tulis bergaris ukuran standar sekolah dengan kertas tebal 70 gsm, nyaman digunakan untuk mencatat materi pelajaran."
+      },
+      {
+        id: 2,
+        name: "Pulpen Gel Hitam 0.5mm",
+        category: "Alat Tulis",
+        price: 3500,
+        stock: 60,
+        icon: "🖊️",
+        desc: "Pulpen gel tinta hitam cepat kering, tidak mudah luntur, dan memiliki pegangan karet yang nyaman."
+      },
+      {
+        id: 3,
+        name: "Paket Pensil 2B & Penghapus",
+        category: "Alat Tulis",
+        price: 6000,
+        stock: 30,
+        icon: "✏️",
+        desc: "Satu set pensil 2B standar ujian dan penghapus bebas debu untuk kebutuhan belajar maupun latihan soal."
+      },
+      {
+        id: 4,
+        name: "Buku Modul Praktikum TIK",
+        category: "Buku",
+        price: 25000,
+        stock: 20,
+        icon: "📘",
+        desc: "Modul panduan praktikum Teknologi Informasi dan Komunikasi edisi simulasi untuk menunjang pembelajaran laboratorium."
+      },
+      {
+        id: 5,
+        name: "Dasi Seragam Sekolah",
+        category: "Atribut",
+        price: 15000,
+        stock: 25,
+        icon: "👔",
+        desc: "Dasi seragam sekolah berbahan kain halus dengan logo bordir standar sekolah dan pengait praktis."
+      },
+      {
+        id: 6,
+        name: "Topi Upacara Sekolah",
+        category: "Atribut",
+        price: 18000,
+        stock: 18,
+        icon: "🧢",
+        desc: "Topi upacara berbahan drill kuat dengan karet pengatur ukuran di bagian belakang."
+      },
+      {
+        id: 7,
+        name: "Roti Isi Cokelat",
+        category: "Makanan Ringan",
+        price: 5000,
+        stock: 35,
+        icon: "🥐",
+        desc: "Roti lembut isi selai cokelat kemasan higienis, cocok sebagai camilan sehat saat jam istirahat."
+      },
+      {
+        id: 8,
+        name: "Air Mineral Botol 600ml",
+        category: "Makanan Ringan",
+        price: 4000,
+        stock: 50,
+        icon: "💧",
+        desc: "Air mineral kemasan botol 600ml yang segar untuk menjaga hidrasi selama aktivitas belajar di sekolah."
+      }
+    ];
+
+    let activeCategory = "Semua";
+    let selectedProductId = null;
+    let detailQty = 1;
+    let cart = [];
+
+    function formatRupiah(amount) {
+      return "Rp " + amount.toLocaleString("id-ID");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function showView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+
+      document.getElementById("nav-catalog").classList.toggle("active", viewName === "catalog" || viewName === "detail");
+      document.getElementById("nav-checkout").classList.toggle("active", viewName === "checkout");
+
+      if (viewName === "checkout") {
+        renderCart();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setCategory(category, btnElement) {
+      activeCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const grid = document.getElementById("product-grid");
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div>
+            <div class="product-visual" aria-hidden="true">${p.icon}</div>
+            <div class="product-cat">${p.category}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-meta">Stok simulasi: ${p.stock}</div>
+            <div class="product-price">${formatRupiah(p.price)}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline" onclick="openDetail(${p.id})">Detail</button>
+            <button class="btn btn-primary" onclick="addToCart(${p.id}, 1)">+ Keranjang</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      selectedProductId = productId;
+      detailQty = 1;
+
+      const container = document.getElementById("detail-container");
+      container.innerHTML = `
+        <div class="detail-visual" aria-hidden="true">${product.icon}</div>
+        <div class="detail-info">
+          <div class="product-cat">${product.category}</div>
+          <h2>${product.name}</h2>
+          <div class="detail-price">${formatRupiah(product.price)}</div>
+          <p class="detail-desc">${product.desc}</p>
+          <p class="product-meta" style="margin-bottom: 14px;">Ketersediaan: <strong>Tersedia (${product.stock} unit)</strong></p>
+          <div>
+            <div class="qty-control">
+              <button type="button" onclick="changeDetailQty(-1)" aria-label="Kurangi jumlah">&minus;</button>
+              <span id="detail-qty-val">1</span>
+              <button type="button" onclick="changeDetailQty(1)" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+          <div class="card-actions" style="max-width: 380px;">
+            <button class="btn btn-primary" onclick="addToCart(${product.id}, detailQty)">Tambah ke Keranjang</button>
+            <button class="btn btn-outline" onclick="showView('checkout')">Lihat Keranjang</button>
+          </div>
+        </div>
+      `;
+      showView("detail");
+    }
+
+    function changeDetailQty(delta) {
+      const product = products.find(p => p.id === selectedProductId);
+      if (!product) return;
+      detailQty = Math.max(1, Math.min(product.stock, detailQty + delta));
+      document.getElementById("detail-qty-val").textContent = detailQty;
+    }
+
+    function addToCart(productId, qty) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: qty });
+      }
+      updateCartBadge();
+      showToast(`${product.name} (${qty}) ditambahkan ke keranjang.`);
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-badge").textContent = totalItems;
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-summary-footer");
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-state">Keranjang belanja masih kosong. Silakan pilih produk di katalog.</div>`;
+        footer.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p>${formatRupiah(item.price)} &times; ${item.qty} = <strong>${formatRupiah(subtotal)}</strong></p>
+            </div>
+            <div class="cart-item-actions">
+              <div class="mini-qty">
+                <button type="button" onclick="updateItemQty(${item.id}, -1)" aria-label="Kurangi">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateItemQty(${item.id}, 1)" aria-label="Tambah">+</button>
+              </div>
+              <button type="button" class="btn btn-danger" onclick="removeItem(${item.id})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total-price").textContent = formatRupiah(total);
+      footer.style.display = "block";
+    }
+
+    function updateItemQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartBadge();
+      renderCart();
+      showToast("Item dihapus dari keranjang.");
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartBadge();
+      renderCart();
+      showToast("Keranjang dikosongkan.");
+    }
+
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+      const errorBox = document.getElementById("form-error");
+      const successBox = document.getElementById("form-success");
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+
+      const name = document.getElementById("buyer-name").value.trim();
+      const buyerClass = document.getElementById("buyer-class").value.trim();
+      const method = document.getElementById("pickup-method").value;
+
+      if (cart.length === 0) {
+        errorBox.textContent = "Keranjang belanja masih kosong. Tambahkan minimal 1 produk sebelum memesan.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (name.length < 3) {
+        errorBox.textContent = "Nama pemesan wajib diisi minimal 3 karakter.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (buyerClass.length < 2) {
+        errorBox.textContent = "Kolom Kelas / Unit wajib diisi.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (!method) {
+        errorBox.textContent = "Silakan pilih metode pengambilan pesanan.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderCode = "KOP-" + Math.floor(1000 + Math.random() * 9000);
+
+      successBox.innerHTML = `
+        <strong>Pesanan Berhasil Dikirim!</strong><br>
+        Kode Pesanan: <strong>${orderCode}</strong><br>
+        Pemesan: ${name} (${buyerClass})<br>
+        Metode: ${method}<br>
+        Total Pembayaran: <strong>${formatRupiah(total)}</strong>
+      `;
+      successBox.style.display = "block";
+
+      cart = [];
+      updateCartBadge();
+      renderCart();
+      document.getElementById("order-form").reset();
+      showToast("Pesanan simulasi berhasil dicatat!");
+    }
+
+    // Inisialisasi awal
+    renderCatalog();
+  </script>
+</body>
+</html>
